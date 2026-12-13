@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO-метатеги: индексация полностью разрешена (noindex отсутствует) -->
+    <title>NOVA.STUDIO — Сайты, Telegram-боты, Логотипы, Визитки, Анимация</title>
+    <meta name="description" content="NOVA.STUDIO — профессиональная разработка сайтов, Telegram-ботов, дизайн логотипов, визиток и 2D/3D анимация на заказ.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="NOVA.STUDIO — Сайты, Telegram-боты, Логотипы, Визитки, Анимация">
+    <meta property="og:description" content="Разработка сайтов, Telegram-ботов, дизайн логотипов, визиток и анимация для вашего бизнеса и бренда.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        base: {
+                            950: '#09090b',
+                            900: '#0f172a',
+                            850: '#121520',
+                            800: '#181c2a',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 7s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #09090b;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .service-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.35s ease,
+                        box-shadow 0.35s ease,
+                        background-color 0.35s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(99, 102, 241, 0.45);
+            background: rgba(24, 28, 42, 0.88);
+            box-shadow: 0 22px 45px -15px rgba(56, 189, 248, 0.18),
+                        0 10px 25px -10px rgba(139, 92, 246, 0.25);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #38bdf8 50%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-gradient {
+            background: linear-gradient(135deg, #22d3ee 0%, #818cf8 55%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-grid {
+            background-size: 44px 44px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Декоративный фон с сеткой и мягким свечением -->
+    <div class="fixed inset-0 z-[-1] bg-grid pointer-events-none"></div>
+    <div class="fixed -top-24 left-1/4 w-[28rem] h-[28rem] bg-cyan-500/15 rounded-full blur-[130px] animate-pulse-slow pointer-events-none z-[-1]"></div>
+    <div class="fixed top-1/3 right-1/5 w-[30rem] h-[30rem] bg-purple-600/15 rounded-full blur-[140px] animate-pulse-slow pointer-events-none z-[-1]"></div>
+
+    <!-- ==================== НАВИГАЦИЯ ==================== -->
+    <header id="header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Логотип NOVA.STUDIO -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-600 to-purple-600 p-[1px] shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full rounded-[11px] bg-base-950/90 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="font-display font-extrabold text-xl tracking-tight text-white">
+                        NOVA<span class="brand-gradient">.STUDIO</span>
+                    </span>
+                </a>
+
+                <!-- Ссылки для десктопа -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#services" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Услуги</a>
+                    <a href="#portfolio" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Портфолио</a>
+                    <a href="#contacts" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Контакты</a>
+                </nav>
+
+                <!-- CTA кнопка и кнопка мобильного меню -->
+                <div class="flex items-center gap-3">
+                    <a href="#contacts" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 hover:opacity-95 text-white text-sm font-semibold shadow-lg shadow-indigo-600/25 transition-all hover:scale-[1.02] active:scale-[0.98]">
+                        <span>Оставить заявку</span>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7M7 7h10v10"/>
+                        </svg>
+                    </a>
+
+                    <button id="menu-toggle" type="button" aria-label="Меню" class="md:hidden p-2.5 rounded-xl glass text-slate-200 hover:text-white focus:outline-none">
+                        <svg id="icon-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <line x1="4" y1="7" x2="20" y2="7"/>
+                            <line x1="4" y1="12" x2="20" y2="12"/>
+                            <line x1="4" y1="17" x2="20" y2="17"/>
+                        </svg>
+                        <svg id="icon-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Мобильное выпадающее меню -->
+        <div id="mobile-menu" class="hidden md:hidden bg-base-950/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">Услуги</a>
+            <a href="#portfolio" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">Портфолио</a>
+            <a href="#contacts" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">Контакты</a>
+            <div class="pt-2">
+                <a href="#contacts" class="mobile-nav-link flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 text-white font-semibold">
+                    <span>Оставить заявку</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== ГЛАВНЫЙ ЭКРАН (HERO) ==================== -->
+    <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Левая колонка: оффер и две CTA кнопки -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-7">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-400/25 text-cyan-300 text-xs sm:text-sm font-medium">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                        <span>NOVA.STUDIO • Digital & Design</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] text-white">
+                        Создание <span class="gradient-text">сайтов и Telegram-ботов</span>, дизайн логотипов, визиток и анимация
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Комплексные цифровые и визуальные решения для вашего бизнеса: от продуманных веб-проектов и автоматизации в Telegram до фирменного стиля и 2D/3D моушн-графики.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#contacts" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 hover:opacity-95 text-white font-semibold shadow-xl shadow-indigo-600/30 transition-all hover:scale-[1.02]">
+                            <span>Обсудить проект</span>
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                        </a>
+                        <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl glass hover:bg-white/10 text-white font-semibold transition-all">
+                            <span>Смотреть услуги</span>
+                            <svg class="w-5 h-5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 5v14M19 12l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: визуальная карточка направлений -->
+                <div class="lg:col-span-5">
+                    <div class="relative max-w-md mx-auto animate-float">
+                        <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-600 blur-xl opacity-30"></div>
+                        <div class="relative glass rounded-3xl p-6 sm:p-8 shadow-2xl">
+                            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                </div>
+                                <span class="text-xs font-mono text-slate-400 bg-base-950/80 px-3 py-1 rounded-lg border border-white/5">nova.studio</span>
+                            </div>
+
+                            <div class="mt-5 space-y-3">
+                                <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-base-950/75 border border-white/5">
+                                    <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-white">Сайты под ключ</div>
+                                        <div class="text-xs text-slate-400">Лендинги, магазины, веб-сервисы</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-base-950/75 border border-white/5">
+                                    <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-white">Telegram-боты</div>
+                                        <div class="text-xs text-slate-400">Автоматизация продаж и записи</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-base-950/75 border border-white/5">
+                                    <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-white">Логотипы и визитки</div>
+                                        <div class="text-xs text-slate-400">Айдентика и макеты для печати</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-base-950/75 border border-white/5">
+                                    <div class="w-10 h-10 rounded-xl bg-fuchsia-500/15 text-fuchsia-400 flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-white">2D / 3D Анимация</div>
+                                        <div class="text-xs text-slate-400">Моушн-ролики, интро, UI-анимация</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== СЕКЦИЯ «УСЛУГИ» ==================== -->
+    <section id="services" class="py-20 lg:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-cyan-400 font-semibold text-sm uppercase tracking-wider">Направления студии</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-3">
+                    Услуги
+                </h2>
+                <p class="text-slate-400 mt-4 text-base sm:text-lg">
+                    Выберите интересующее направление — услуга автоматически подставится в форму заявки.
+                </p>
+            </div>
+
+            <!-- 5 интерактивных карточек услуг (без цен и сроков) -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                
+                <!-- 1. Сайты -->
+                <div class="glass service-card rounded-3xl p-7 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-6">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="20" height="18" rx="3"/>
+                                <line x1="2" y1="9" x2="22" y2="9"/>
+                                <line x1="7" y1="6" x2="7.01" y2="6"/>
+                                <line x1="11" y1="6" x2="11.01" y2="6"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Сайты</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            Современные сайты с чистым кодом, продуманной структурой и быстрой загрузкой на любых устройствах.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-300 mb-7">
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                                <span>Лендинги и сайты-портфолио</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                                <span>Корпоративные сайты и интернет-магазины</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                                <span>Адаптивная вёрстка и интерактивные формы</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-5 border-t border-white/10">
+                        <button type="button" onclick="chooseService('Сайты')" class="w-full py-3 px-4 rounded-xl bg-cyan-500/15 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 border border-cyan-400/30 text-sm font-semibold transition-all flex items-center justify-center gap-2">
+                            <span>Выбрать услугу</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Telegram-боты -->
+                <div class="glass service-card rounded-3xl p-7 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-blue-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-400 mb-6">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="10" width="18" height="11" rx="3"/>
+                                <circle cx="12" cy="4" r="2"/>
+                                <path d="M12 6v4"/>
+                                <circle cx="8.5" cy="15.5" r="1"/>
+                                <circle cx="15.5" cy="15.5" r="1"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Telegram-боты</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            Умные боты для автоматизации заявок, общения с клиентами и приема заказов прямо внутри Telegram.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-300 mb-7">
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0"></span>
+                                <span>Боты для продаж, каталогов и записи</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0"></span>
+                                <span>Автоматизация бизнеса и рассылки</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0"></span>
+                                <span>Интеграции с CRM, таблицами и API</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-5 border-t border-white/10">
+                        <button type="button" onclick="chooseService('Telegram-боты')" class="w-full py-3 px-4 rounded-xl bg-indigo-500/15 hover:bg-indigo-600 text-indigo-300 hover:text-white border border-indigo-400/30 text-sm font-semibold transition-all flex items-center justify-center gap-2">
+                            <span>Выбрать услугу</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Логотипы -->
+                <div class="glass service-card rounded-3xl p-7 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/20 to-violet-600/20 border border-purple-400/30 flex items-center justify-center text-purple-400 mb-6">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                                <path d="M2 2l7.586 7.586"/>
+                                <circle cx="11" cy="11" r="2"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Логотипы</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            Выразительные и минималистичные логотипы, которые выделяют бренд и легко масштабируются на любые носители.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-300 mb-7">
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0"></span>
+                                <span>Уникальные логотипы и знаки бренда</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0"></span>
+                                <span>Фирменный стиль, палитра и шрифты</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0"></span>
+                                <span>Гайдлайны и исходники в векторе</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-5 border-t border-white/10">
+                        <button type="button" onclick="chooseService('Логотипы')" class="w-full py-3 px-4 rounded-xl bg-purple-500/15 hover:bg-purple-600 text-purple-300 hover:text-white border border-purple-400/30 text-sm font-semibold transition-all flex items-center justify-center gap-2">
+                            <span>Выбрать услугу</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. Визитки -->
+                <div class="glass service-card rounded-3xl p-7 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-600/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mb-6">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="5" width="20" height="14" rx="2.5"/>
+                                <line x1="6" y1="10" x2="12" y2="10"/>
+                                <line x1="6" y1="14" x2="10" y2="14"/>
+                                <rect x="15" y="9" width="3" height="6" rx="0.5"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Визитки</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            Эстетичный дизайн визиток и фирменной печатной продукции с грамотной типографикой и акцентами.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-300 mb-7">
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                                <span>Дизайн премиальных визиток</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                                <span>Оформление печатной продукции и QR</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                                <span>Полная подготовка макетов к печати</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-5 border-t border-white/10">
+                        <button type="button" onclick="chooseService('Визитки')" class="w-full py-3 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-400/30 text-sm font-semibold transition-all flex items-center justify-center gap-2">
+                            <span>Выбрать услугу</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5. Анимация -->
+                <div class="glass service-card rounded-3xl p-7 flex flex-col justify-between md:col-span-2 lg:col-span-2 reveal">
+                    <div class="grid md:grid-cols-12 gap-6 items-center">
+                        <div class="md:col-span-8">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-fuchsia-500/20 to-indigo-600/20 border border-fuchsia-400/30 flex items-center justify-center text-fuchsia-400 mb-6">
+                                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="4" width="20" height="16" rx="3"/>
+                                    <polygon points="10 9 15 12 10 15 10 9"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Анимация</h3>
+                            <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-5">
+                                Динамичный моушн-дизайн, который оживляет бренд, удерживает внимание зрителей и делает подачу продукта современной.
+                            </p>
+                            <div class="grid sm:grid-cols-2 gap-2.5 text-sm text-slate-300">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-fuchsia-400 shrink-0"></span>
+                                    <span>Моушн-дизайн и 2D/3D графика</span>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-fuchsia-400 shrink-0"></span>
+                                    <span>Анимация логотипов и интро</span>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-fuchsia-400 shrink-0"></span>
+                                    <span>Рекламные ролики для соцсетей</span>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-fuchsia-400 shrink-0"></span>
+                                    <span>Плавная UI-анимация интерфейсов</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-4 bg-base-950/80 rounded-2xl p-6 border border-white/10 flex flex-col items-center justify-center text-center">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-fuchsia-600 via-indigo-600 to-cyan-500 flex items-center justify-center mb-3 shadow-lg shadow-fuchsia-500/30">
+                                <svg class="w-7 h-7 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="6 4 20 12 6 20 6 4"/>
+                                </svg>
+                            </div>
+                            <div class="text-sm font-semibold text-white">Motion & UI</div>
+                            <div class="text-xs text-slate-400 mt-1">Выразительная динамика</div>
+                        </div>
+                    </div>
+
+                    <div class="pt-5 mt-6 border-t border-white/10">
+                        <button type="button" onclick="chooseService('Анимация')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-fuchsia-500/15 hover:bg-fuchsia-600 text-fuchsia-300 hover:text-white border border-fuchsia-400/30 text-sm font-semibold transition-all flex items-center justify-center gap-2">
+                            <span>Выбрать услугу</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== СЕКЦИЯ «ПОРТФОЛИО» (ПУСТАЯ ЗАГОТОВКА) ==================== -->
+    <section id="portfolio" class="py-20 lg:py-28 border-y border-white/5 bg-base-900/35">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="text-cyan-400 font-semibold text-sm uppercase tracking-wider">Кейсы</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-3">
+                    Портфолио
+                </h2>
+            </div>
+
+            <!-- 
+                ========================================================================
+                КАК ДОБАВИТЬ ПРОЕКТЫ В ПОРТФОЛИО ПОЗЖЕ:
+                1. Удалите блок <div id="portfolio-empty">...</div> ниже.
+                2. Раскомментируйте контейнер <div id="portfolio-projects"> и вставьте туда
+                   карточки ваших проектов с изображениями, названием и описанием.
+                ========================================================================
+            -->
+
+            <div id="portfolio-empty" class="glass rounded-3xl p-10 sm:p-16 text-center max-w-3xl mx-auto border border-dashed border-white/15 reveal">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-500/15 to-purple-500/15 border border-indigo-400/25 text-cyan-400 flex items-center justify-center mx-auto mb-5">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                        <line x1="12" y1="11" x2="12" y2="17"/>
+                        <line x1="9" y1="14" x2="15" y2="14"/>
+                    </svg>
+                </div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2.5">
+                    Скоро здесь появятся свежие кейсы
+                </h3>
+                <p class="text-slate-400 text-sm sm:text-base max-w-md mx-auto">
+                    Раздел обновляется — готовим подборку актуальных работ. Примеры проектов по нужному направлению могу отправить лично в Telegram.
+                </p>
+                <div class="mt-6">
+                    <a href="https://t.me/Baxt1yor_4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-medium text-cyan-300 transition-colors">
+                        <span>Запросить примеры в Telegram</span>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 
+            ШАБЛОН ДЛЯ ДОБАВЛЕНИЯ КАРТОЧЕК ПРОЕКТОВ:
+            <div id="portfolio-projects" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <article class="glass service-card rounded-3xl overflow-hidden">
+                    <img src="path/to/project-preview.jpg" alt="Название проекта" class="w-full h-52 object-cover">
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-cyan-400 uppercase">Сайты</span>
+                        <h3 class="font-display text-lg font-bold text-white mt-1">Название проекта</h3>
+                        <p class="text-sm text-slate-400 mt-2">Краткое описание выполненной работы.</p>
+                    </div>
+                </article>
+            </div>
+            -->
+        </div>
+    </section>
+
+    <!-- ==================== СЕКЦИЯ «КОНТАКТЫ И ЗАЯВКА» ==================== -->
+    <section id="contacts" class="py-20 lg:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass rounded-[2rem] p-6 sm:p-10 lg:p-14 border border-white/10 relative overflow-hidden reveal">
+                <div class="absolute -top-28 -right-28 w-80 h-80 bg-indigo-600/20 rounded-full blur-[110px] pointer-events-none"></div>
+                
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start relative z-10">
+                    
+                    <!-- Прямые контакты -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="inline-block px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/20 text-cyan-300 text-xs font-semibold uppercase tracking-wider">
+                            Контакты
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+                            Готовы начать проект?
+                        </h2>
+                        <p class="text-slate-400 text-base leading-relaxed">
+                            Свяжитесь удобным способом напрямую или заполните форму — сообщение автоматически сформируется для отправки в Telegram или на почту.
+                        </p>
+
+                        <div class="space-y-3 pt-1">
+                            <!-- Telegram -->
+                            <a href="https://t.me/Baxt1yor_4" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-[#229ED9]/15 hover:bg-[#229ED9]/25 border border-[#229ED9]/30 transition-all group">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-[#229ED9] flex items-center justify-center text-white shadow-lg shadow-[#229ED9]/30">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-white">Telegram</div>
+                                        <div class="text-xs text-sky-300">@Baxt1yor_4</div>
+                                    </div>
+                                </div>
+                                <svg class="w-5 h-5 text-sky-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                            </a>
+
+                            <!-- Телефон 1 -->
+                            <a href="tel:+998200120309" class="flex items-center justify-between p-4 rounded-2xl bg-emerald-500/12 hover:bg-emerald-500/20 border border-emerald-400/25 transition-all group">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-emerald-500 flex items-center justify-center text-white shadow-lg shadow-emerald-500/25">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-white">+998 20 012 03 09</div>
+                                        <div class="text-xs text-emerald-300">Позвонить напрямую</div>
+                                    </div>
+                                </div>
+                                <svg class="w-5 h-5 text-emerald-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                            </a>
+
+                            <!-- Телефон 2 -->
+                            <a href="tel:+998933439019" class="flex items-center justify-between p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all group">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-white">+998 93 343 90 19</div>
+                                        <div class="text-xs text-slate-400">Дополнительный номер</div>
+                                    </div>
+                                </div>
+                                <svg class="w-5 h-5 text-slate-400 group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                            </a>
+
+                            <!-- Email -->
+                            <a href="mailto:pirnazarovbaxtiyor4@gmail.com" class="flex items-center justify-between p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all group">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                            <path d="M22 7l-10 6L2 7"/>
+                                        </svg>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="font-bold text-white">Email</div>
+                                        <div class="text-xs text-slate-400 truncate">pirnazarovbaxtiyor4@gmail.com</div>
+                                    </div>
+                                </div>
+                                <svg class="w-5 h-5 text-slate-400 group-hover:text-white transition-colors shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Интерактивная форма заказа -->
+                    <div class="lg:col-span-7 bg-base-950/85 border border-white/10 rounded-3xl p-6 sm:p-8">
+                        <form id="order-form" class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="client-name" class="block text-sm font-medium text-slate-300 mb-2">Имя *</label>
+                                    <input type="text" id="client-name" name="name" required placeholder="Ваше имя"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-base-900/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition-all">
+                                </div>
+                                <div>
+                                    <label for="client-contact" class="block text-sm font-medium text-slate-300 mb-2">Ваш контакт (Telegram или телефон) *</label>
+                                    <input type="text" id="client-contact" name="contact" required placeholder="@username или +998..."
+                                        class="w-full px-4 py-3.5 rounded-xl bg-base-900/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="service-select" class="block text-sm font-medium text-slate-300 mb-2">Выберите услугу</label>
+                                <div class="relative">
+                                    <select id="service-select" name="service"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-base-900/90 border border-white/10 text-white appearance-none focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition-all">
+                                        <option value="Сайты">Сайты</option>
+                                        <option value="Telegram-боты">Telegram-боты</option>
+                                        <option value="Логотипы">Логотипы</option>
+                                        <option value="Визитки">Визитки</option>
+                                        <option value="Анимация">Анимация</option>
+                                    </select>
+                                    <svg class="w-5 h-5 text-slate-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="task-message" class="block text-sm font-medium text-slate-300 mb-2">Описание задачи</label>
+                                <textarea id="task-message" name="message" rows="4" placeholder="Расскажите кратко о проекте, пожеланиях или идее..."
+                                    class="w-full px-4 py-3.5 rounded-xl bg-base-900/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition-all resize-none"></textarea>
+                            </div>
+
+                            <!-- Две кнопки отправки: в Telegram и на почту -->
+                            <div class="grid sm:grid-cols-2 gap-3.5 pt-1">
+                                <button type="button" onclick="handleFormAction('telegram')" class="w-full py-4 px-5 rounded-xl bg-gradient-to-r from-[#229ED9] to-indigo-600 hover:opacity-95 text-white font-semibold text-sm sm:text-base shadow-lg shadow-[#229ED9]/25 transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                                    </svg>
+                                    <span>Отправить в Telegram</span>
+                                </button>
+
+                                <button type="button" onclick="handleFormAction('email')" class="w-full py-4 px-5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm sm:text-base transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2">
+                                    <svg class="w-5 h-5 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                        <path d="M22 7l-10 6L2 7"/>
+                                    </svg>
+                                    <span>Отправить на почту</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ПОДВАЛ (FOOTER) ==================== -->
+    <footer class="border-t border-white/10 py-10 bg-base-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <a href="#" class="flex items-center gap-2.5">
+                    <span class="font-display font-extrabold text-lg text-white">NOVA<span class="brand-gradient">.STUDIO</span></span>
+                </a>
+
+                <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-400">
+                    <a href="#services" class="hover:text-white transition-colors">Услуги</a>
+                    <a href="#portfolio" class="hover:text-white transition-colors">Портфолио</a>
+                    <a href="#contacts" class="hover:text-white transition-colors">Контакты</a>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-400">
+                    <a href="https://t.me/Baxt1yor_4" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">@Baxt1yor_4</a>
+                    <span>•</span>
+                    <a href="tel:+998200120309" class="hover:text-white transition-colors">+998 20 012 03 09</a>
+                    <span>•</span>
+                    <a href="tel:+998933439019" class="hover:text-white transition-colors">+998 93 343 90 19</a>
+                    <span>•</span>
+                    <a href="mailto:pirnazarovbaxtiyor4@gmail.com" class="hover:text-indigo-400 transition-colors">pirnazarovbaxtiyor4@gmail.com</a>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p>© 2026 NOVA.STUDIO. Все права защищены.</p>
+                <a href="#" class="hover:text-slate-300 transition-colors">Наверх ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST) ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 max-w-sm w-[calc(100%-2.5rem)] glass border border-emerald-400/35 rounded-2xl p-4 shadow-2xl transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="flex items-start gap-3">
+            <div id="toast-icon" class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+                <div id="toast-title" class="text-sm font-bold text-white">Заявка готова!</div>
+                <p id="toast-message" class="text-xs text-slate-300 mt-0.5 leading-relaxed">Открываем окно отправки сообщения...</p>
+            </div>
+            <button type="button" onclick="hideToast()" aria-label="Закрыть уведомление" class="text-slate-400 hover:text-white p-1">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== СКРИПТЫ ==================== -->
+    <script>
+        // 1. Фон шапки при прокрутке
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 24) {
+                header.classList.add('bg-base-950/85', 'backdrop-blur-xl', 'border-white/10', 'shadow-lg');
+                header.classList.remove('border-transparent');
+            } else {
+                header.classList.remove('bg-base-950/85', 'backdrop-blur-xl', 'border-white/10', 'shadow-lg');
+                header.classList.add('border-transparent');
+            }
+        });
+
+        // 2. Мобильное меню
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-open');
+        const iconClose = document.getElementById('icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function toggleMobileMenu(forceClose = false) {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (forceClose || !isHidden) {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            } else {
+                mobileMenu.classList.remove('hidden');
+                iconOpen.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+            }
+        }
+
+        menuToggle.addEventListener('click', () => toggleMobileMenu());
+        mobileLinks.forEach(link => link.addEventListener('click', () => toggleMobileMenu(true)));
+
+        // 3. Выбор услуги из карточки -> прокрутка к форме и автовыбор пункта
+        function chooseService(serviceName) {
+            const select = document.getElementById('service-select');
+            const contacts = document.getElementById('contacts');
+            const nameInput = document.getElementById('client-name');
+
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === serviceName) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+
+            select.classList.add('ring-2', 'ring-cyan-400', 'border-cyan-400');
+            setTimeout(() => {
+                select.classList.remove('ring-2', 'ring-cyan-400', 'border-cyan-400');
+            }, 1800);
+
+            contacts.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => nameInput.focus({ preventScroll: true }), 650);
+        }
+
+        // 4. Уведомление Toast
+        let toastTimer = null;
+        function showToast(title, message, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMessage = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+
+            if (isError) {
+                toast.classList.remove('border-emerald-400/35');
+                toast.classList.add('border-rose-400/40');
+                toastIcon.className = 'w-9 h-9 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0 mt-0.5';
+            } else {
+                toast.classList.remove('border-rose-400/40');
+                toast.classList.add('border-emerald-400/35');
+                toastIcon.className = 'w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5';
+            }
+
+            toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(hideToast, 5000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+        }
+
+        // 5. Обработка формы и отправка в Telegram или на Email
+        function handleFormAction(channel) {
+            const nameInput = document.getElementById('client-name');
+            const contactInput = document.getElementById('client-contact');
+            const serviceSelect = document.getElementById('service-select');
+            const messageInput = document.getElementById('task-message');
+
+            const name = nameInput.value.trim();
+            const contact = contactInput.value.trim();
+            const service = serviceSelect.value;
+            const task = messageInput.value.trim() || 'Не указано';
+
+            if (!name || !contact) {
+                showToast('Заполните обязательные поля', 'Укажите ваше имя и контакт (Telegram или телефон).', true);
+                if (!name) nameInput.focus();
+                else contactInput.focus();
+                return;
+            }
+
+            const text =
+                `Здравствуйте! Заявка с сайта NOVA.STUDIO:\n` +
+                `• Имя: ${name}\n` +
+                `• Услуга: ${service}\n` +
+                `• Контакт: ${contact}\n` +
+                `• Описание задачи: ${task}`;
+
+            if (channel === 'telegram') {
+                const tgUrl = `https://t.me/Baxt1yor_4?text=${encodeURIComponent(text)}`;
+                showToast('Переход в Telegram', `Заявка по услуге «${service}» сформирована для @Baxt1yor_4.`);
+                window.open(tgUrl, '_blank', 'noopener,noreferrer');
+            } else {
+                const subject = encodeURIComponent(`Заявка NOVA.STUDIO — ${service}`);
+                const body = encodeURIComponent(text);
+                showToast('Открытие почты', `Письмо по услуге «${service}» подготовлено.`);
+                window.location.href = `mailto:pirnazarovbaxtiyor4@gmail.com?subject=${subject}&body=${body}`;
+            }
+        }
+
+        // 6. Плавное появление элементов при скролле
+        const revealItems = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealItems.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
