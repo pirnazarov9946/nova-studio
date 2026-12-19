@@ -955,3 +955,177 @@
 
       const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let enabled = !prefersReduced;
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let time = 0;
+      let rafId = null;
+
+      const flakes = [];
+      const streaks = [];
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createFlake(randomY = true) {
+        const layer = Math.random();
+        const radius = layer < 0.65 ? 1 + Math.random() * 1.4 : 2.4 + Math.random() * 2.8;
+        const speedY = (layer < 0.65 ? 240 : 420) + Math.random() * 340;
+        return {
+          x: Math.random() * (width + 400) - 200,
+          y: randomY ? Math.random() * height : -20 - Math.random() * 140,
+          r: radius,
+          vy: speedY,
+          windFactor: 0.75 + Math.random() * 0.75,
+          alpha: 0.25 + Math.random() * 0.65,
+          wobble: Math.random() * Math.PI * 2,
+          wobbleSpeed: 2 + Math.random() * 4
+        };
+      }
+
+      function createStreak(randomX = true) {
+        return {
+          x: randomX ? Math.random() * width : width + Math.random() * 260,
+          y: Math.random() * height,
+          len: 36 + Math.random() * 78,
+          speed: 1100 + Math.random() * 900,
+          alpha: 0.06 + Math.random() * 0.14
+        };
+      }
+
+      function initParticles() {
+        flakes.length = 0;
+        streaks.length = 0;
+        const areaScale = Math.min(1.6, Math.max(0.55, (width * height) / (1280 * 720)));
+        const flakeCount = Math.round(280 * areaScale);
+        const streakCount = Math.round(55 * areaScale);
+
+        for (let i = 0; i < flakeCount; i++) flakes.push(createFlake(true));
+        for (let i = 0; i < streakCount; i++) streaks.push(createStreak(true));
+      }
+
+      function getGustStrength(t) {
+        // Базовый ураганный ветер + периодические шквалы
+        const base = 780;
+        const wave = Math.sin(t * 0.75) * 260 + Math.cos(t * 1.9) * 130;
+        const burst = Math.pow(Math.max(0, Math.sin(t * 0.28 + 0.6)), 6) * 680;
+        return base + wave + burst;
+      }
+
+      function render() {
+        if (!enabled) {
+          ctx.clearRect(0, 0, width, height);
+          vignette.style.setProperty("--gust-opacity", "0");
+          return;
+        }
+
+        const dt = 1 / 60;
+        time += dt;
+        const gust = getGustStrength(time);
+        const gustRatio = Math.min(1, Math.max(0, (gust - 550) / 1100));
+        vignette.style.setProperty("--gust-opacity", (0.05 + gustRatio * 0.14).toFixed(3));
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Полосы сдуваемого ветром снега
+        ctx.lineCap = "round";
+        for (let i = 0; i < streaks.length; i++) {
+          const s = streaks[i];
+          const vx = -(gust * 1.65 + s.speed * 0.35);
+          const vy = s.speed * 0.34;
+          s.x += vx * dt;
+          s.y += vy * dt;
+
+          if (s.x < -180 || s.y > height + 120) {
+            streaks[i] = createStreak(false);
+            streaks[i].y = Math.random() * height * 0.85;
+            continue;
+          }
+
+          const angle = Math.atan2(vy, vx);
+          const dx = Math.cos(angle) * s.len;
+          const dy = Math.sin(angle) * s.len;
+
+          ctx.strokeStyle = `rgba(215, 232, 255, ${s.alpha * (0.7 + gustRatio * 0.7)})`;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(s.x + dx, s.y + dy);
+          ctx.stroke();
+        }
+
+        // Снежинки
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.wobble += f.wobbleSpeed * dt;
+
+          const vx = -(gust * f.windFactor + Math.sin(f.wobble) * 55);
+          const vy = f.vy + Math.cos(f.wobble * 0.7) * 35;
+
+          f.x += vx * dt;
+          f.y += vy * dt;
+
+          if (f.x < -60 || f.y > height + 40) {
+            flakes[i] = createFlake(false);
+            if (Math.random() < 0.55) {
+              flakes[i].x = width + Math.random() * 240;
+              flakes[i].y = Math.random() * height;
+            }
+            continue;
+          }
+
+          // При сильном порыве снежинки слегка вытягиваются в штрих
+          const stretch = Math.min(3.6, 1 + gustRatio * 2.2);
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(Math.atan2(vy, vx));
+          ctx.fillStyle = `rgba(242, 247, 255, ${f.alpha})`;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, f.r * stretch, f.r * 0.85, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        rafId = requestAnimationFrame(render);
+      }
+
+      function setStormState(nextState) {
+        enabled = nextState;
+        toggleBtn.setAttribute("aria-pressed", String(enabled));
+        toggleBtn.classList.toggle("is-off", !enabled);
+        toggleText.textContent = enabled ? "Ураган: ВКЛ" : "Ураган: ВЫКЛ";
+
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (enabled) {
+          render();
+        } else {
+          ctx.clearRect(0, 0, width, height);
+          vignette.style.setProperty("--gust-opacity", "0");
+        }
+      }
+
+      toggleBtn.addEventListener("click", function () {
+        setStormState(!enabled);
+      });
+
+      window.addEventListener("resize", function () {
+        resize();
+        initParticles();
+      });
+
+      resize();
+      initParticles();
+      setStormState(enabled);
+    })();
+  </script>
+</body>
+</html>
